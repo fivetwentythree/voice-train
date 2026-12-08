@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voice-train"
+version = "0.1.0"
+description = "SOTA Google Colab Pro (A100) personalization pipeline for CohereLabs/cohere-transcribe-2.0-nano exported to transcribe.cpp GGUF for Hex by Anomaly"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "scipy>=1.13,<2.0",
+    "soundfile>=0.12.1,<1.0",
+    "jiwer>=3.0.4,<5.0",
+    "safetensors>=0.4.5,<1.0",
+    "pyyaml>=6.0.1,<7.0",
+    "nbformat>=5.10.4,<6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0",
+    "ruff>=0.9.0,<1.0",
+    "torch>=2.5.0,<3.0",
+]
+# Pinned runtime stack for Google Colab Pro (A100 CUDA / Python 3.12)
+# Note: torch & torchaudio are pre-installed on Colab Pro CUDA runtimes.
+colab = [
+    "transformers==5.27.0",
+    "peft>=0.15.0,<1.0",
+    "accelerate>=1.5.0,<2.0",
+    "datasets>=3.4.0,<5.0",
+    "huggingface-hub>=2.4.0,<3.0",
+    "sentencepiece>=0.2.0,<1.0",
+    "jinja2>=3.1.4,<4.0",
+    "gguf>=0.14.0,<1.0",
+    "silero-vad>=5.1.2,<7.0",
+    "librosa>=0.10.2,<1.0",
+]
+
+[project.scripts]
+voice-train-qc = "voice_train.audio_qc:main"
+voice-train-dataset = "voice_train.dataset_pipeline:main"
+voice-train-baseline = "voice_train.baseline:main"
+voice-train-train = "voice_train.train_lora:main"
+voice-train-export = "voice_train.export_gguf:main"
+voice-train-verify = "voice_train.verify:main"
+voice-train-build-notebook = "voice_train.build_notebook:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voice_train"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]

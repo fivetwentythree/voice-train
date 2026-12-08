@@ -1,0 +1,27 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Large model weights, audio data, and run outputs
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.wav
+*.flac
+*.mp3
+*.m4a
+runs/
+artifacts/
+data/
+.DS_Store
