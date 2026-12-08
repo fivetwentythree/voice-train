@@ -47,7 +47,7 @@ to click **Runtime → Run all**, fill in a few boxes, and review one spreadshee
 
 _CELL_0 = """\
 #@title 0) Setup, GPU check, Google Drive mount & transcribe.cpp build { display-mode: "form" }
-REPO_URL = "https://github.com/your-org/voice-train.git"  #@param {type:"string"}
+REPO_URL = "https://github.com/fivetwentythree/voice-train.git"  #@param {type:"string"}
 REPO_BRANCH = "main"  #@param {type:"string"}
 DRIVE_ROOT = "/content/drive/MyDrive/voice-train"  #@param {type:"string"}
 RAW_AUDIO_DIR = "/content/drive/MyDrive/voice-train/raw_recordings"  #@param {type:"string"}
