@@ -24,7 +24,7 @@ def generate_speech_like_wav(
 ) -> Path:
     """Create a deterministic synthetic WAV with speech-like formant bursts and silence gaps."""
     rng = np.random.default_rng(seed)
-    n_samples = int(round(total_duration_s * sample_rate))
+    n_samples = round(total_duration_s * sample_rate)
     t = np.arange(n_samples, dtype=np.float64) / sample_rate
     signal = rng.normal(0.0, noise_std, size=n_samples)
 
@@ -32,8 +32,8 @@ def generate_speech_like_wav(
         segments = [(0.5, 2.5), (3.2, 5.4)]
 
     for idx, (start_s, end_s) in enumerate(segments):
-        s_i = max(0, int(round(start_s * sample_rate)))
-        e_i = min(n_samples, int(round(end_s * sample_rate)))
+        s_i = max(0, round(start_s * sample_rate))
+        e_i = min(n_samples, round(end_s * sample_rate))
         if e_i <= s_i:
             continue
         seg_t = t[s_i:e_i]
